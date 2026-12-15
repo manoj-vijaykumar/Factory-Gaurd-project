@@ -36,13 +36,14 @@ func evaluateMachine(reading MachineReading) EvaluationResponse {
 			Message: "Machine are outside the limits",
 			Reasons: reasons,
 		}
+	} else {
+		return EvaluationResponse{
+			Status:  "NORMAL",
+			Message: "Machine is in safe Limits",
+			Reasons: []string{},
+		}
 	}
 
-	return EvaluationResponse{
-		Status:  "NORMAL",
-		Message: "Machine is in safe Limits",
-		Reasons: []string{},
-	}
 }
 
 func main() {

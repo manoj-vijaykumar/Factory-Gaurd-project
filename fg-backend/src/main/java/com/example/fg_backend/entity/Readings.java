@@ -23,11 +23,15 @@ public class Readings {
     private Double temperature;
     @Column(nullable=false)
     private Double vibration;
+    @Column
+    private String status = "PENDING";
 
     private LocalDateTime recordedAt= LocalDateTime.now();
 
     public Readings() {
     }
+
+    
 
     public Long getId() {
         return id;
@@ -67,6 +71,19 @@ public class Readings {
 
     public void setRecordedAt(LocalDateTime recordedAt) {
         this.recordedAt = recordedAt;
+    }
+
+    
+
+
+    public String getStatus() {
+        return status;
+    }
+
+
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     
