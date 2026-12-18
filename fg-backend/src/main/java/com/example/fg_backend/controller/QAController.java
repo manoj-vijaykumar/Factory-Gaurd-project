@@ -20,17 +20,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 public class QAController {
 
     private final ReadingService readingService;
-    // private final ReadingRepo readingRepo;
-
-    
-    
-    
-    // public QAController(ReadingService readingService, ReadingRepo readingRepo) {
-    //     this.readingService = readingService;
-    //     this.readingRepo = readingRepo;
-    // }
-
-
     @GetMapping("/dashboard")
     public String getDashboard()
     {
