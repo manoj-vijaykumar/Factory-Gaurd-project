@@ -14,9 +14,9 @@ type MachineReading struct {
 }
 
 type EvaluationResponse struct {
-	Status  string   `"json:"status"`
-	Message string   `"json:"message"`
-	Reasons []string `json:"reason"`
+	Status  string   `json:"status"`
+	Message string   `json:"message"`
+	Reasons []string `json:"reasons"`
 }
 
 func evaluateMachine(reading MachineReading) EvaluationResponse {
