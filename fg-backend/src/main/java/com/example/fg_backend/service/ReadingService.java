@@ -12,16 +12,18 @@ import com.example.fg_backend.repository.ReadingsRepository;
 @Service 
 public class ReadingService {
 
+    private final KafkaService kafkaService;
     private final ReadingsRepository readingRepo;
     private final MachineRepository machineRepo;
     private final GoEvaluationService evalService;
 
     
     public ReadingService(ReadingsRepository readingRepo, MachineRepository machineRepo,
-            GoEvaluationService evalService) {
+            GoEvaluationService evalService, KafkaService kafkaService) {
         this.readingRepo = readingRepo;
         this.machineRepo = machineRepo;
         this.evalService = evalService;
+        this.kafkaService = kafkaService;
         
     }
 
@@ -35,6 +37,17 @@ public class ReadingService {
         EvaluationResponse res=evalService.evaluate(req);
 
         reading.setStatus(res.getStatus());
-        return readingRepo.save(reading);
+        
+        Readings savReadings=readingRepo.save(reading);
+
+        if("ABNORMAL".equalsIgnoreCase(res.getStatus()))
+        {
+            String message="Machine " + reading.getMachineNo() + " is ABNORMAL "+res.getMessage();
+
+            kafkaService.sendNotification(message);
+        }
+        return savReadings;
+
+
     }
 }

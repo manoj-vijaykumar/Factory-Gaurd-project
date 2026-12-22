@@ -41,6 +41,7 @@ public class SecurityConfig {
 
                 .requestMatchers("/api/manager/**").hasRole("MANAGER")
                 .requestMatchers("/api/qa/**").hasRole("QA")
+                .requestMatchers("/api/kafka/**").permitAll()
 
                 .anyRequest().authenticated()
             )
